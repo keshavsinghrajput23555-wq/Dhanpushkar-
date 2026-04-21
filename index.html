@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhanpushkar — Nature's Pure Power | Muzaffarpur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #0b1f12;
+    --green-mid: #163820;
+    --green-main: #1e5232;
+    --green-light: #2d7a4a;
+    --gold: #c8a951;
+    --gold-light: #e2c97e;
+    --cream: #f7f2e8;
+    --cream-dark: #ece4d0;
+    --white: #ffffff;
+    --text-dark: #0b1f12;
+    --text-muted: #5a7560;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── CURSOR ─── */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: multiply;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease, width 0.3s, height 0.3s;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 1.5rem 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(11, 31, 18, 0.95);
+    backdrop-filter: blur(12px);
+    padding: 1rem 5%;
+    border-bottom: 1px solid rgba(200, 169, 81, 0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--gold); font-style: italic; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+  .nav-links a {
+    color: rgba(247, 242, 232, 0.75);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--green-dark) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 50px;
+    font-weight: 500 !important;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,169,81,0.4) !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 1.5px; background: var(--cream); display: block; transition: 0.3s; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    background: var(--green-dark);
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg-art {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 80% 50%, rgba(45,122,74,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 20% 80%, rgba(200,169,81,0.08) 0%, transparent 60%);
+  }
+  .hero-lines {
+    position: absolute; inset: 0; overflow: hidden; opacity: 0.06;
+  }
+  .hero-lines::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -10%;
+    width: 120%; height: 200%;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 60px,
+      rgba(200,169,81,0.5) 60px,
+      rgba(200,169,81,0.5) 61px
+    );
+  }
+  .leaf-decor {
+    position: absolute;
+    font-size: 280px;
+    opacity: 0.04;
+    user-select: none;
+    line-height: 1;
+  }
+  .leaf-1 { top: -40px; right: -40px; transform: rotate(15deg); }
+  .leaf-2 { bottom: -60px; left: -20px; transform: rotate(-20deg) scaleX(-1); }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 8rem 5% 5rem;
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(200,169,81,0.12);
+    border: 1px solid rgba(200,169,81,0.3);
+    color: var(--gold-light);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; display: inline-block; }
+  .hero-h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    color: var(--cream);
+    line-height: 1.12;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.9s 0.4s forwards;
+  }
+  .hero-h1 em { color: var(--gold); font-style: italic; }
+  .hero-p {
+    color: rgba(247,242,232,0.6);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+    max-width: 420px;
+    opacity: 0; animation: fadeUp 0.9s 0.6s forwards;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.9s 0.8s forwards;
+  }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--green-dark);
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: transform 0.2s, box-shadow 0.3s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(200,169,81,0.45); }
+  .btn-outline {
+    border: 1px solid rgba(200,169,81,0.5);
+    color: var(--gold-light);
+    padding: 0.85rem 2rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: all 0.3s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { background: rgba(200,169,81,0.1); border-color: var(--gold); }
+
+  .hero-right {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+    opacity: 0; animation: fadeRight 1s 0.6s forwards;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,169,81,0.15);
+    border-radius: 16px;
+    padding: 1.6rem 1.4rem;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .hero-card:hover { transform: translateY(-4px); border-color: rgba(200,169,81,0.4); }
+  .hero-card:nth-child(1) { grid-column: 1/-1; }
+  .hero-card .hc-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .hero-card .hc-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .hero-card .hc-label {
+    font-size: 0.8rem;
+    color: rgba(247,242,232,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.4rem;
+  }
+  .hero-card .hc-desc {
+    font-size: 0.85rem;
+    color: rgba(247,242,232,0.65);
+    margin-top: 0.6rem;
+    line-height: 1.6;
+  }
+  .hc-glow {
+    position: absolute;
+    width: 80px; height: 80px;
+    background: var(--gold);
+    opacity: 0.04;
+    border-radius: 50%;
+    top: -20px; right: -20px;
+    filter: blur(20px);
+  }
+
+  /* ─── SCROLL INDICATOR ─── */
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    color: rgba(247,242,232,0.35);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, rgba(200,169,81,0.5), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: 6rem 5%; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block;
+    color: var(--green-main);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+    position: relative;
+    padding-left: 1.5rem;
+  }
+  .section-tag::before {
+    content: '';
+    position: absolute; left: 0; top: 50%;
+    transform: translateY(-50%);
+    width: 18px; height: 1px;
+    background: var(--gold);
+  }
+  .section-h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.2;
+    color: var(--green-dark);
+    margin-bottom: 1rem;
+  }
+  .section-h2 em { color: var(--green-main); font-style: italic; }
+  .section-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  /* ─── ABOUT STRIP ─── */
+  #about-strip {
+    background: var(--green-main);
+    padding: 4rem 5%;
+    position: relative; overflow: hidden;
+  }
+  .about-strip-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center;
+    gap: 4rem; flex-wrap: wrap;
+  }
+  .about-strip-text { flex: 1; min-width: 280px; }
+  .about-strip-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    color: var(--cream);
+    font-style: italic;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+  .about-strip-text span { color: var(--gold-light); }
+  .strip-stats { display: flex; gap: 3rem; flex-wrap: wrap; }
+  .strip-stat { text-align: center; }
+  .strip-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: var(--gold);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .strip-stat .lbl {
+    font-size: 0.75rem;
+    color: rgba(247,242,232,0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--cream); }
+  .services-header {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2rem; align-items: end; margin-bottom: 4rem;
+  }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(30,82,50,0.1);
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s;
+    position: relative;
+  }
+  .service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 32px 64px rgba(11,31,18,0.12);
+  }
+  .service-img-area {
+    height: 220px;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .service-img-area.green-bg { background: linear-gradient(135deg, #0b1f12 0%, #1e5232 100%); }
+  .service-img-area.cream-bg { background: linear-gradient(135deg, #c8a951 0%, #f0d897 100%); }
+  .service-icon-big { font-size: 6rem; opacity: 0.7; }
+  .service-pattern {
+    position: absolute; inset: 0; opacity: 0.06;
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .service-body { padding: 2rem; }
+  .service-tag-sm {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--green-light);
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+  }
+  .service-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--green-dark);
+    margin-bottom: 0.8rem;
+  }
+  .service-body p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+  .feature-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .pill {
+    background: rgba(30,82,50,0.07);
+    color: var(--green-main);
+    font-size: 0.72rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+  .service-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--green-main);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(30,82,50,0.2);
+    padding-bottom: 2px;
+    transition: gap 0.2s, border-color 0.2s;
+  }
+  .service-link:hover { gap: 10px; border-color: var(--green-main); }
+
+  /* ─── PROCESS ─── */
+  #process {
+    background: var(--green-dark);
+    padding: 6rem 5%;
+  }
+  #process .section-h2 { color: var(--cream); }
+  #process .section-tag { color: var(--gold-light); }
+  #process .section-tag::before { background: var(--gold); }
+  #process .section-sub { color: rgba(247,242,232,0.5); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0; margin-top: 4rem; position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 28px; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(200,169,81,0.3), transparent);
+  }
+  .process-step { text-align: center; padding: 0 1.5rem; position: relative; }
+  .step-num {
+    width: 56px; height: 56px;
+    border: 1px solid rgba(200,169,81,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin: 0 auto 1.5rem;
+    background: var(--green-dark);
+    position: relative; z-index: 1;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .process-step:hover .step-num { background: rgba(200,169,81,0.1); border-color: var(--gold); }
+  .process-step h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--cream);
+    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+  .process-step p {
+    color: rgba(247,242,232,0.45);
+    font-size: 0.82rem;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ─── YOUTUBE ─── */
+  #youtube { background: #f0ece0; }
+  .yt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .yt-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(30,82,50,0.08);
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s;
+    text-decoration: none;
+    display: block;
+  }
+  .yt-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 24px 48px rgba(11,31,18,0.1);
+  }
+  .yt-thumb {
+    height: 150px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+    position: relative; overflow: hidden;
+  }
+  .yt-thumb.t1 { background: linear-gradient(135deg, #0b1f12, #1e5232); }
+  .yt-thumb.t2 { background: linear-gradient(135deg, #1a3060, #2a50a0); }
+  .yt-thumb.t3 { background: linear-gradient(135deg, #3d1f00, #7a3e00); }
+  .yt-thumb.t4 { background: linear-gradient(135deg, #1f003d, #4a0080); }
+  .play-btn {
+    position: absolute;
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    backdrop-filter: blur(4px);
+    bottom: 12px; right: 12px;
+  }
+  .yt-body { padding: 1.2rem 1.4rem 1.5rem; }
+  .yt-channel-tag {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--green-light);
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+  .yt-body h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green-dark);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+  .yt-body p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.55;
+  }
+
+  /* ─── INSTAGRAM ─── */
+  #instagram { background: var(--cream); }
+  .ig-layout {
+    display: grid; grid-template-columns: 1fr 1.4fr;
+    gap: 4rem; align-items: center; margin-top: 3rem;
+  }
+  .ig-text-block .ig-handle {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--green-dark);
+    margin-bottom: 1rem;
+  }
+  .ig-text-block .ig-handle span { color: var(--green-light); }
+  .ig-text-block p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+  .ig-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 8px;
+  }
+  .ig-tile {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .ig-tile-bg {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    transition: transform 0.4s;
+  }
+  .ig-tile:hover .ig-tile-bg { transform: scale(1.1); }
+  .ig-tile-overlay {
+    position: absolute; inset: 0;
+    background: rgba(11,31,18,0.7);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s;
+    font-size: 1.4rem; color: white;
+  }
+  .ig-tile:hover .ig-tile-overlay { opacity: 1; }
+  .ig1 { background: linear-gradient(135deg, #1e5232, #2d7a4a); }
+  .ig2 { background: linear-gradient(135deg, #c8a951, #e2c97e); }
+  .ig3 { background: linear-gradient(135deg, #0b1f12, #163820); }
+  .ig4 { background: linear-gradient(135deg, #2d7a4a, #1e5232); }
+  .ig5 { background: linear-gradient(135deg, #e2c97e, #c8a951); }
+  .ig6 { background: linear-gradient(135deg, #163820, #0b1f12); }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--white); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 4rem; align-items: start; margin-top: 3rem;
+  }
+  .contact-info-card {
+    background: var(--green-dark);
+    border-radius: 24px;
+    padding: 3rem;
+    position: relative; overflow: hidden;
+  }
+  .contact-info-card::before {
+    content: '🌿';
+    position: absolute;
+    font-size: 180px;
+    opacity: 0.05;
+    bottom: -30px; right: -20px;
+    line-height: 1;
+  }
+  .contact-info-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--cream);
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+  }
+  .contact-info-card > p {
+    color: rgba(247,242,232,0.5);
+    font-size: 0.85rem;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .contact-item {
+    display: flex; gap: 1rem;
+    margin-bottom: 1.8rem; align-items: flex-start;
+  }
+  .contact-icon {
+    width: 42px; height: 42px;
+    border: 1px solid rgba(200,169,81,0.25);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-item-text .label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(200,169,81,0.7);
+    margin-bottom: 3px;
+    font-weight: 500;
+  }
+  .contact-item-text .value {
+    color: var(--cream);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+  .contact-form-area h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--green-dark);
+    margin-bottom: 0.4rem;
+  }
+  .contact-form-area > p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--cream);
+    border: 1px solid rgba(30,82,50,0.12);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--green-dark);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    font-weight: 300;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--green-main);
+    box-shadow: 0 0 0 3px rgba(30,82,50,0.08);
+  }
+  .form-group textarea { height: 110px; resize: none; }
+  .btn-submit {
+    width: 100%;
+    background: var(--green-dark);
+    color: var(--cream);
+    border: none;
+    border-radius: 12px;
+    padding: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, transform 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-submit:hover { background: var(--green-main); transform: translateY(-2px); }
+  .wa-float {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    background: #25d366;
+    color: white;
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    text-decoration: none;
+    box-shadow: 0 8px 32px rgba(37,211,102,0.4);
+    z-index: 900;
+    animation: pulse 2.5s infinite;
+    transition: transform 0.2s;
+  }
+  .wa-float:hover { transform: scale(1.1); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--green-dark);
+    padding: 4rem 5% 2.5rem;
+    border-top: 1px solid rgba(200,169,81,0.1);
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 3rem;
+  }
+  .footer-brand .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--cream);
+    display: block; margin-bottom: 1rem;
+  }
+  .footer-brand .logo span { color: var(--gold); font-style: italic; }
+  .footer-brand p {
+    color: rgba(247,242,232,0.4);
+    font-size: 0.82rem;
+    line-height: 1.8; font-weight: 300;
+    max-width: 260px;
+  }
+  .footer-col h5 {
+    color: rgba(200,169,81,0.8);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.65rem; }
+  .footer-col ul a {
+    color: rgba(247,242,232,0.45);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+  .footer-col ul a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(200,169,81,0.08);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p {
+    color: rgba(247,242,232,0.25);
+    font-size: 0.75rem;
+    font-weight: 300;
+  }
+  .footer-social { display: flex; gap: 1rem; }
+  .social-icon {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(200,169,81,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: rgba(247,242,232,0.4);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .social-icon:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.8; }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 32px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 8px 48px rgba(37,211,102,0.7); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.34,1.4,0.64,1);
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    .hero-content { grid-template-columns: 1fr; padding-top: 7rem; }
+    .hero-right { display: none; }
+    .services-header { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .ig-layout { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .form-row { grid-template-columns: 1fr; }
+    .process-steps::before { display: none; }
+    .process-step { margin-bottom: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Dhan<span>pushkar</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#youtube">YouTube</a></li>
+    <li><a href="#instagram">Instagram</a></li>
+    <li><a href="#about-strip">About</a></li>
+    <li><a href="https://wa.me/919931515139" class="nav-cta">💬 WhatsApp</a></li>
+  </ul>
+  <div class="hamburger" id="ham">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-art"></div>
+  <div class="hero-lines"></div>
+  <div class="leaf-decor leaf-1">🌿</div>
+  <div class="leaf-decor leaf-2">🌿</div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge">Muzaffarpur, Bihar — Since 10+ Years</div>
+      <h1 class="hero-h1">
+        Nature's <em>Pure</em><br>
+        Power for You
+      </h1>
+      <p class="hero-p">
+        From homeopathic healing to stone-ground flour — we bring nature's best to your doorstep. 100% genuine. Zero compromise.
+      </p>
+      <div class="hero-btns">
+        <a href="https://wa.me/919931515139" class="btn-gold">💬 Get in Touch ↗</a>
+        <a href="#services" class="btn-outline">Explore Services →</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-card" style="background: rgba(200,169,81,0.06);">
+        <div class="hc-glow"></div>
+        <div class="hc-icon">🌿</div>
+        <div class="hc-num">100%</div>
+        <div class="hc-label">Pure Products</div>
+        <div class="hc-desc">No adulteration. No side effects. Just nature's finest cure.</div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-icon">📺</div>
+        <div class="hc-num">4</div>
+        <div class="hc-label">YouTube Channels</div>
+        <div class="hc-desc">Tech, Finance & Lifestyle content.</div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-icon">📍</div>
+        <div class="hc-num">10+</div>
+        <div class="hc-label">Years of Trust</div>
+        <div class="hc-desc">Serving Muzaffarpur with love.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<div id="about-strip">
+  <div class="about-strip-inner">
+    <div class="about-strip-text">
+      <p>"We don't just sell products — we <span>heal, nourish</span> and serve our community with the purest gifts of nature."</p>
+    </div>
+    <div class="strip-stats">
+      <div class="strip-stat">
+        <div class="num" data-target="10">0</div>
+        <div class="lbl">Years Experience</div>
+      </div>
+      <div class="strip-stat">
+        <div class="num" data-target="4">0</div>
+        <div class="lbl">YouTube Channels</div>
+      </div>
+      <div class="strip-stat">
+        <div class="num" data-target="2">0</div>
+        <div class="lbl">Instagram Pages</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <div class="section-tag reveal">Our Services</div>
+        <h2 class="section-h2 reveal reveal-delay-1">What We <em>Offer</em></h2>
+      </div>
+      <p class="section-sub reveal reveal-delay-2">From nature's blessings — whether medicine or flour, we provide only what is pure, genuine and trusted by thousands in Bihar.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-img-area green-bg">
+          <div class="service-pattern" style="color: white;"></div>
+          <div class="service-icon-big">🌿</div>
+        </div>
+        <div class="service-body">
+          <div class="service-tag-sm">Natural Healing</div>
+          <h3>Homeopathic Medicine</h3>
+          <p>100% genuine homeopathic treatment for all illnesses — fever, diabetes, blood pressure, skin problems & more. No side effects, healing from the root.</p>
+          <div class="feature-pills">
+            <span class="pill">✓ Fever & Cold</span>
+            <span class="pill">✓ Diabetes</span>
+            <span class="pill">✓ Blood Pressure</span>
+            <span class="pill">✓ Children's Care</span>
+            <span class="pill">✓ Skin Problems</span>
+            <span class="pill">✓ Joint Pain</span>
+          </div>
+          <a href="https://wa.me/919931515139?text=I%20need%20homeopathic%20medicine" class="service-link">Ask About Medicine →</a>
+        </div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-img-area cream-bg">
+          <div class="service-pattern" style="color: #0b1f12;"></div>
+          <div class="service-icon-big">🌾</div>
+        </div>
+        <div class="service-body">
+          <div class="service-tag-sm">Farm Fresh</div>
+          <h3>Flour Mill — Atta Chakki</h3>
+          <p>Stone-ground fresh flour with the aroma of a home grinder. Wheat, maize, millet, gram flour — all 100% pure with zero adulteration. Home delivery available.</p>
+          <div class="feature-pills">
+            <span class="pill">✓ Wheat Flour</span>
+            <span class="pill">✓ Maize Flour</span>
+            <span class="pill">✓ Millet & Sorghum</span>
+            <span class="pill">✓ Gram Flour</span>
+            <span class="pill">✓ Home Delivery</span>
+            <span class="pill">✓ Bulk Orders</span>
+          </div>
+          <a href="https://wa.me/919931515139?text=I%20need%20information%20about%20the%20flour%20mill" class="service-link">Order Flour Now →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="section-tag reveal">How It Works</div>
+    <h2 class="section-h2 reveal reveal-delay-1">Simple & <em>Trusted</em> Process</h2>
+    <p class="section-sub reveal reveal-delay-2">Getting our products and services is easy. We're just a WhatsApp message away.</p>
+
+    <div class="process-steps">
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-num">01</div>
+        <h4>Contact Us</h4>
+        <p>Reach us via WhatsApp or call. Tell us your need — medicine or flour.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-num">02</div>
+        <h4>Consultation</h4>
+        <p>For medicine, describe symptoms. For flour, mention quantity and grain type.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-num">03</div>
+        <h4>Preparation</h4>
+        <p>Fresh flour is ground on order. Medicine is sourced genuine from trusted brands.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-4">
+        <div class="step-num">04</div>
+        <h4>Delivery</h4>
+        <p>Pick up from our shop or get home delivery at the most affordable price.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- YOUTUBE -->
+<section id="youtube">
+  <div class="container">
+    <div class="section-tag reveal">Digital Content</div>
+    <h2 class="section-h2 reveal reveal-delay-1">Our <em>YouTube</em> Channels</h2>
+    <p class="section-sub reveal reveal-delay-2">Learn about Technology, Finance, Lifestyle and Personal Development — completely free on 4 different channels.</p>
+
+    <div class="yt-grid">
+      <a href="https://www.youtube.com/@TurboTechAI-1" class="yt-card reveal reveal-delay-1" target="_blank">
+        <div class="yt-thumb t1">🤖<div class="play-btn">▶</div></div>
+        <div class="yt-body">
+          <div class="yt-channel-tag">Technology & AI</div>
+          <h4>Turbo Tech AI</h4>
+          <p>Latest updates on Technology, Artificial Intelligence and the Digital world.</p>
+        </div>
+      </a>
+      <a href="https://www.youtube.com/@DhanpushkarFinance" class="yt-card reveal reveal-delay-2" target="_blank">
+        <div class="yt-thumb t2">💰<div class="play-btn">▶</div></div>
+        <div class="yt-body">
+          <div class="yt-channel-tag">Finance & Investment</div>
+          <h4>Dhanpushkar Finance</h4>
+          <p>Saving secrets, investment strategies and the path to financial freedom.</p>
+        </div>
+      </a>
+      <a href="https://www.youtube.com/@Mr.ReyanshRajAryani" class="yt-card reveal reveal-delay-3" target="_blank">
+        <div class="yt-thumb t3">👑<div class="play-btn">▶</div></div>
+        <div class="yt-body">
+          <div class="yt-channel-tag">Lifestyle & Motivation</div>
+          <h4>Mr. Reyansh Raj Aryani</h4>
+          <p>Best lifestyle, motivation and personal development content every week.</p>
+        </div>
+      </a>
+      <a href="https://www.youtube.com/@RahulAryani" class="yt-card reveal reveal-delay-4" target="_blank">
+        <div class="yt-thumb t4">🌟<div class="play-btn">▶</div></div>
+        <div class="yt-body">
+          <div class="yt-channel-tag">Life & Success</div>
+          <h4>Yashvardhanani</h4>
+          <p>Valuable life lessons and unique tips for success — every week.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section id="instagram">
+  <div class="container">
+    <div class="ig-layout">
+      <div class="ig-text-block reveal">
+        <div class="section-tag">Social Media</div>
+        <h2 class="section-h2" style="margin-top: 0.8rem;">Follow Us on<br><em>Instagram</em></h2>
+        <p style="margin-top: 1rem;">Daily health tips, product updates and lifestyle content — join our growing community on two Instagram pages.</p>
+        <a href="https://instagram.com/dhanpushkar" class="btn-gold" style="display: inline-flex; margin-bottom: 0.8rem;" target="_blank">📸 @dhanpushkar</a><br>
+        <a href="https://instagram.com/dhanpushkar9" class="btn-outline" style="display: inline-flex; margin-top: 0.6rem;" target="_blank">📸 @dhanpushkar9</a>
+      </div>
+      <div class="ig-grid reveal reveal-delay-2">
+        <div class="ig-tile"><div class="ig-tile-bg ig1">🌿</div><div class="ig-tile-overlay">❤️</div></div>
+        <div class="ig-tile"><div class="ig-tile-bg ig2">🌾</div><div class="ig-tile-overlay">❤️</div></div>
+        <div class="ig-tile"><div class="ig-tile-bg ig3">💊</div><div class="ig-tile-overlay">❤️</div></div>
+        <div class="ig-tile"><div class="ig-tile-bg ig4">🌱</div><div class="ig-tile-overlay">❤️</div></div>
+        <div class="ig-tile"><div class="ig-tile-bg ig5">🍃</div><div class="ig-tile-overlay">❤️</div></div>
+        <div class="ig-tile"><div class="ig-tile-bg ig6">✨</div><div class="ig-tile-overlay">❤️</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-tag reveal">Get In Touch</div>
+    <h2 class="section-h2 reveal reveal-delay-1">We're Here <em>For You</em></h2>
+
+    <div class="contact-grid">
+      <div class="contact-info-card reveal reveal-delay-1">
+        <h3>Visit or Contact Us</h3>
+        <p>Any question, order or advice — instant reply on WhatsApp!</p>
+
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-item-text">
+            <div class="label">Address</div>
+            <div class="value">Vill - Kalyani urf Bisanpur Kalyan,<br>P.O - Harkhauli, P.S - Benibad,<br>Dist - Muzaffarpur, Bihar</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-item-text">
+            <div class="label">Phone / WhatsApp</div>
+            <div class="value"><a href="tel:+919931515139" style="color: var(--gold-light); text-decoration: none;">+91 99315 15139</a></div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-item-text">
+            <div class="label">Opening Hours</div>
+            <div class="value">8:00 AM – 9:00 PM<br>Open Every Day</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div class="contact-item-text">
+            <div class="label">Social Media</div>
+            <div class="value">@dhanpushkar · @dhanpushkar9<br>4 YouTube Channels</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-area reveal reveal-delay-2">
+        <h3>Send a Message</h3>
+        <p>Fill in the form below and we'll get back to you on WhatsApp within minutes.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Ramesh Kumar">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 98765 43210">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Homeopathic Medicine</option>
+            <option>Flour Mill (Atta Chakki)</option>
+            <option>General Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Message</label>
+          <textarea placeholder="Tell us about your need or health concern..."></textarea>
+        </div>
+        <a href="https://wa.me/919931515139" target="_blank">
+          <button class="btn-submit">💬 Send via WhatsApp ↗</button>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo">Dhan<span>pushkar</span></span>
+      <p>From nature's blessings to your home — genuine homeopathic medicine and fresh flour. Serving Muzaffarpur with love since 10+ years.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">Homeopathic Medicine</a></li>
+        <li><a href="#services">Flour Mill — Atta Chakki</a></li>
+        <li><a href="#youtube">YouTube Channels</a></li>
+        <li><a href="#instagram">Instagram Pages</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:+919931515139">+91 99315 15139</a></li>
+        <li><a href="https://wa.me/919931515139">WhatsApp</a></li>
+        <li><a href="https://instagram.com/dhanpushkar">@dhanpushkar</a></li>
+        <li><a href="https://instagram.com/dhanpushkar9">@dhanpushkar9</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Dhanpushkar — All Rights Reserved ❤️ Muzaffarpur, Bihar</p>
+    <div class="footer-social">
+      <a href="https://instagram.com/dhanpushkar" class="social-icon" target="_blank">📸</a>
+      <a href="https://wa.me/919931515139" class="social-icon" target="_blank">💬</a>
+      <a href="https://www.youtube.com/@TurboTechAI-1" class="social-icon" target="_blank">📺</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/919931515139?text=Hello!%20I%20saw%20your%20website." class="wa-float" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<script>
+  // Custom Cursor
+  const cur = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animCursor() {
+    cur.style.left = mx - 5 + 'px'; cur.style.top = my - 5 + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx - 18 + 'px'; ring.style.top = ry - 18 + 'px';
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.transform = 'scale(1.8)'; cur.style.transform = 'scale(0.5)'; });
+    el.addEventListener('mouseleave', () => { ring.style.transform = 'scale(1)'; cur.style.transform = 'scale(1)'; });
+  });
+
+  // Nav scroll
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => io.observe(el));
+
+  // Counter animation
+  const counters = document.querySelectorAll('[data-target]');
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = +el.dataset.target;
+      let cur = 0;
+      const step = target / 40;
+      const t = setInterval(() => {
+        cur = Math.min(cur + step, target);
+        el.textContent = Math.floor(cur) + (target >= 10 ? '+' : '');
+        if (cur >= target) clearInterval(t);
+      }, 40);
+      cio.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => cio.observe(c));
+</script>
+</body>
+</html>
